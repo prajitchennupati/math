@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{ahwconj}{Conjecture 2}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Jt}{\widetilde{J}}
+
+\title{Rook to the Complex Plane\\[0.4em]\large A counterexample to the real-rootedness of Jack rook polynomials}
+\author{Prajit Chennupati\\ \small\texttt{chennupati@gatech.edu}}
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}\sloppy
+Alexandersson, Haglund and Wang conjectured that the coefficients $b_{n-k}(\mu,\lambda)$ in the expansion
+$\langle \alpha^n J_\mu^{(1/\alpha)}, s_\lambda\rangle=\sum_k b_{n-k}(\mu,\lambda)\binom{\alpha}{k}k!$ are
+nonnegative integers and that $\sum_k b_{n-k}(\mu,\lambda)z^k$ has only real zeros. We show that the
+real-rootedness assertion fails for $\mu=(14,14)$, $\lambda=(2^{14})$: the polynomial is $z^7h(z)$ with $h$ of
+degree $21$ having exactly $19$ real zeros. Together with the earlier counterexample \cite{CN} for the companion ``hit''
+conjecture, this shows that both real-rootedness assertions of Alexandersson--Haglund--Wang fail, while both
+positivity assertions remain open. The proof is computer-assisted with exact arithmetic, via two independent
+routes, one of which rests on a closed formula for Schur coefficients of two-column Jack polynomials that we
+prove. The non-real-rootedness and the basis expansion are formally verified in Lean~4 with Mathlib.
+\end{abstract}
+
+\section{The conjecture}
+
+Let $J_\mu^{(\beta)}$ be the integral form Jack symmetric function \cite{Mac,Sta}, $\langle\cdot,\cdot\rangle$ the Hall
+inner product, and, following \cite{AHW18,AHW21}, $\Jt_\mu^{(\alpha)}:=\alpha^nJ_\mu^{(1/\alpha)}$ with $n=|\mu|$.
+Write $(\alpha)_k=\alpha(\alpha-1)\cdots(\alpha-k+1)=\binom{\alpha}{k}k!$.
+
+\begin{ahwconj}[{Alexandersson--Haglund--Wang \cite[Conj.~2]{AHW18,AHW21}}]
+Let $\mu,\lambda$ be partitions of $n$ and write
+$\langle \Jt_\mu^{(\alpha)}, s_\lambda\rangle=\sum_{k=1}^{n} b_{n-k}(\mu,\lambda)\binom{\alpha}{k}k!$. Then
+\textup{(i)} $b_{n-k}(\mu,\lambda)\in\mathbb N$, and \textup{(ii)} the polynomial $\sum_{k=0}^{n}b_{n-k}(\mu,\lambda)z^k$
+has only real zeros.
+\end{ahwconj}
+
+On the SymCat database \cite{SymCat} the (reversed) polynomial $\sum_k b_k z^k$ is called the \emph{Jack rook
+polynomial}; reversal does not affect real-rootedness. Since $\{(\alpha)_k\}_{0\le k\le n}$ is a basis of polynomials of
+degree at most $n$, the coefficients are determined; the term $k=0$ of the polynomial is $b_n=p(0)$, which vanishes for
+the pair below, so the index ranges in the source do not matter. The authors prove the cases $\mu=(n)$ and
+$\mu=\lambda$ a hook, and report computer verification for $n\le 11$ \cite{AHW18}. The companion Conjecture~1 uses the
+basis $\binom{\alpha+k}{n}$; its part (ii) implies part (ii) of Conjecture~2, and it fails already for
+$\mu=(8,8)$, $\lambda=(2^8)$ \cite{CN}.
+
+\section{The counterexample}
+
+\begin{theorem}\label{thm}
+Let $\mu=(14,14)$, $\lambda=(2^{14})$, so $n=28$. Then $p(\alpha):=\langle \Jt_\mu^{(\alpha)}, s_\lambda\rangle$ equals
+\[
+ 4992\,\alpha^2(\alpha+1)(2\alpha+1)\prod_{j=1}^{6}(\alpha-j)^2\cdot g(\alpha),
+\]
+where $g$ is the irreducible polynomial
+\begin{align*}
+g(\alpha)={}&50112\alpha^{12}-1236160\alpha^{11}+14033264\alpha^{10}-95970160\alpha^{9}+441820836\alpha^{8}
+-1427763540\alpha^{7}\\
+&+3502765197\alpha^{6}-5586073925\alpha^{5}+10969811377\alpha^{4}+95583025\alpha^{3}\\
+&+29925528414\alpha^{2}+26183009160\alpha+29967537600 .
+\end{align*}
+Writing $p=\sum_{k}B_k(\alpha)_k$ with $B_k=b_{28-k}$, one has $B_0=\dots=B_6=0$ and $B_7,\dots,B_{28}$ are the positive
+integers of Table~\ref{tab}. The rook polynomial $B(z)=\sum_k B_kz^k$ equals $z^7h(z)$, where $h$ has degree $21$, is
+squarefree, and has exactly $19$ real zeros; its non-real zeros are
+$-0.19092881284\ldots\pm 0.04224897479\ldots\,i$. Hence part \textup{(ii)} of Conjecture~2 is false.
+\end{theorem}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rr@{\qquad}rr}
+\toprule
+$k$ & $B_k$ & $k$ & $B_k$\\
+\midrule
+7 & 175344113533306798080000 & 18 & 3566314501989157154396160\\
+8 & 6382525732612367450112000 & 19 & 410881432660539990589440\\
+9 & 71628744778792493580288000 & 20 & 35371825154559469255680\\
+10 & 369197933851436906151936000 & 21 & 2280173217334262490240\\
+11 & 990965787569450161717248000 & 22 & 109709477845871904000\\
+12 & 1519304393080076609470464000 & 23 & 3901689134514243072\\
+13 & 1433351114914489744464691200 & 24 & 100668778465102848\\
+14 & 881200159323633761336524800 & 25 & 1824285982611456\\
+15 & 368654666122911450291609600 & 26 & 21931269255168\\
+16 & 108422549283963985226956800 & 27 & 156515573760\\
+17 & 22966839145438291937433600 & 28 & 500318208\\
+\bottomrule
+\end{tabular}
+\caption{The nonzero coefficients $B_k=b_{28-k}((14,14),(2^{14}))$ of $p$ in the basis $(\alpha)_k$.}\label{tab}
+\end{table}
+
+\paragraph{Certificate.} If $f\in\mathbb R[x]$ is a real constant times a product of real linear factors, then
+$f'(x)^2-f(x)f''(x)\ge 0$ for all real $x$ (if $f=(x-r)g$ then $Q_f=g^2+(x-r)^2Q_g$; induct). For $B$ at $x=-1/5$ one
+computes exactly $B'(-\tfrac15)^2-B(-\tfrac15)B''(-\tfrac15)\approx-9.66\times10^{36}<0$ (the exact rational is printed by
+the verification script). So $B$ does not have only real zeros; the Sturm count ($19$ of $21$) is a strengthening.
+
+\section{Computing $p(\alpha)$}
+
+The proof uses only standard facts: the principal specialization and the $\omega$-duality of Jack polynomials
+(Macdonald VI (10.20), (10.24) \cite{Mac}), Stanley's recursion for the monomial coefficients of $P_\mu^{(\beta)}$
+\cite{Sta}, the Knop--Sahi integrality, positivity and degree bound \cite{KS97}, and the Frobenius character formula.
+
+\paragraph{Route A: duality and a closed formula.} With $f[\alpha X]$ the ring map $p_r\mapsto\alpha p_r$, duality gives
+$\omega\Jt_\mu^{(\alpha)}=J_{\mu'}^{(\alpha)}[\alpha X]$, hence $p_{\mu,\lambda}(\alpha)=\langle J_{\mu'}^{(\alpha)}[\alpha X],
+s_{\lambda'}\rangle$ with $\mu'=(2^{14})$ and $\lambda'=(14,14)$. The two-column case is explicit:
+
+\begin{lemma}\label{lem}
+Let $\mu=(2^a1^b)$, $n=2a+b$. Then $\langle\Jt_\mu^{(\alpha)},s_\lambda\rangle=0$ unless $\lambda=\lambda_c:=(2^c1^{n-2c})$,
+$0\le c\le a$, and
+\[
+\langle\Jt_\mu^{(\alpha)},s_{\lambda_c}\rangle=\frac{a!\,(a+b-c)!}{(a-c)!}\,\alpha^{a+b}\prod_{i=1}^{a-c}(i\alpha-1)
+\prod_{k=a+b-c+1}^{a+b}(k\alpha+1).
+\]
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+For $c=0$ this is $\langle\Jt_\mu,e_n\rangle$, which follows from the principal specialization at $X=-1$. Every
+$\nu\le\mu$ has the form $\nu_d=(2^d1^{n-2d})$, and Stanley's recursion collapses to a two-term relation, giving the
+monomial coefficients $f_d=\frac{a!}{(a-d)!}(n-2d)!\,\alpha^{n-d}\prod_{k=a+b-d+1}^{a+b}(1+k\alpha)$ of $\Jt_\mu$. The
+Kostka numbers between two-column shapes are $\binom{n-2d}{c-d}-\binom{n-2d}{c-d-1}$ by dual Jacobi--Trudi, and the
+resulting triangular system is solved by induction on $a$, using that the claimed formula, $f_d$ and these Kostka
+numbers all shift compatibly under $(a,c,d)\mapsto(a-d,c-d,0)$.
+\end{proof}
+
+Expanding $J_{(2^{14})}^{(\alpha)}=\sum_c d_c\,s_{\lambda_c}$ in power sums by the Frobenius formula then gives
+$p(\alpha)=\sum_{\sigma\vdash 28}g(\sigma)\,\alpha^{\ell(\sigma)}\chi^{(14,14)}(\sigma)/z_\sigma$, which is evaluated
+exactly over the $3718$ partitions of $28$ in $\mathbb Q[\alpha]$.
+
+\paragraph{Route B: an independent code path.} The values $p(1),\dots,p(29)$ are computed from Stanley's recursion on the
+dominance interval $[\lambda,\mu]$, paired with $s_\lambda=e_{14}^2-e_{15}e_{13}$ via dual Jacobi--Trudi, in arithmetic
+modulo several primes followed by the Chinese remainder theorem. The number of primes is fixed by a rigorous a priori bound
+from Knop--Sahi positivity and the principal specialization. The $29$ values agree with Route~A, and they determine a
+polynomial of degree at most $28$. The two routes share no code.
+
+\paragraph{Route C: a modular spot check.} Taking $J_\mu$ as the kernel of the Laplace--Beltrami operator in the power-sum
+basis over $\mathbb F_{2^{61}-1}$ reproduces $p$ at random points.
+
+{\sloppy\paragraph{Route D: a fourth implementation.} By duality, $p(\alpha)=\langle J_{(2^{14})}^{(\alpha)},s_{(14,14)}[\alpha X]\rangle$,
+and $s_{(14,14)}[\alpha X]=h_{14}[\alpha X]^2-h_{15}[\alpha X]h_{13}[\alpha X]$ with
+$h_m[\alpha X]=\sum_{\gamma\models m}\binom{\alpha}{\ell(\gamma)}h_\gamma$. So only the $15$ monomial coefficients of
+$J_{(2^{14})}^{(\alpha)}$ on the chain $(2^d1^{28-2d})$ are needed; they are computed by a separate implementation of
+Stanley's recursion, which is itself checked against Jack polynomials built from the definition (Gram--Schmidt) for small $n$.
+Evaluating at $\alpha=1,\dots,31$ and interpolating reproduces $p(\alpha)$ and all $B_k$ exactly. This route uses neither
+Lemma~\ref{lem}, characters, nor the CRT.\par}
+
+\section{Formal verification}
+
+The Lean~4 file \texttt{lean-formalization/JackRook.lean} (Mathlib) proves that the explicit polynomial $p$ satisfies
+$p(\alpha)=\sum_{k}B_k(\alpha)_k$ with the $B_k$ of Table~\ref{tab}, and that $B$ is not a real constant times a product
+of real linear factors (via the certificate above). It uses only the axioms \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The identification $p(\alpha)=\langle\Jt_{(14,14)}^{(\alpha)},s_{(2^{14})}\rangle$ is the
+computer-verified hypothesis; Jack polynomials are not available in Mathlib.
+
+\section{Remarks}
+
+\begin{remark}
+An exhaustive exact search over all $\mu,\lambda\vdash n$ with $n\le21$ finds no failure of Conjecture~2(i),(ii)
+or of Conjecture~1(i). So the smallest counterexample to Conjecture~2(ii) has $22\le n\le 28$; we have not
+determined it.
+\end{remark}
+
+\begin{remark}
+Among all pairs with $\mu$ two-row and $\lambda$ two-column and $n\le 38$, part (ii) fails exactly for
+$(k,k),(2^k)$ with $k\in\{14,16,18\}$. In the family $\mu=(k,k)$, $\lambda=(2^k)$, $k\le20$, it fails for
+$k\in\{14,16,18,20\}$ and holds otherwise. The hit polynomial of Conjecture~1 fails for every even $k$ with
+$8\le k\le 20$.
+\end{remark}
+
+\begin{remark}
+Both positivity assertions, Conjecture~1(i) and Conjecture~2(i), hold in every case we computed and remain open.
+\end{remark}
+
+\subsection*{Reproducibility}
+{\sloppy The verification script recomputes Theorem~\ref{thm} by Routes A--C in about 30 seconds (Route D is in \texttt{paper/code/independent/}) (python-flint 0.9,
+SymPy 1.14). Code and the Lean formalization accompany this note at
+\url{https://github.com/prajitchennupati/math}, in the folder \texttt{jack-rook-polynomial-counterexample}.
+This note has not been refereed.\par}
+
+\begin{thebibliography}{9}
+\bibitem{AHW18} P.~Alexandersson, J.~Haglund, G.~Wang, \emph{On the Schur expansion of Jack polynomials},
+FPSAC 2018, S\'em. Lothar. Combin. 80B (2018), Art.~90; arXiv:1805.00511.
+\bibitem{AHW21} P.~Alexandersson, J.~Haglund, G.~Wang, \emph{Some conjectures on the Schur expansion of Jack
+polynomials}, J. Comb. 12 (2021), 215--233; arXiv:1810.12763.
+\bibitem{CN} P.~Chennupati, A.~Nalam, \emph{Off the Real Line: a counterexample to the real-rootedness of Jack hit
+polynomials}, 2026, \url{https://github.com/prajitchennupati/math}.
+\bibitem{KS97} F.~Knop, S.~Sahi, \emph{A recursion and a combinatorial formula for Jack polynomials},
+Invent. Math. 128 (1997), 9--22.
+\bibitem{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford, 1995.
+\bibitem{Sta} R.~P.~Stanley, \emph{Some combinatorial properties of Jack symmetric functions},
+Adv. Math. 77 (1989), 76--115.
+\bibitem{SymCat} P.~Alexandersson, \emph{The symmetric functions catalog}, \url{https://www.symmetricfunctions.com/jack.htm}
+(accessed November 2026).
+\end{thebibliography}
+\end{document}
