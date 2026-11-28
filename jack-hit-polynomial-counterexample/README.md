@@ -28,7 +28,8 @@ H′(−10)² < H(−10)·H″(−10),
 which is impossible for a polynomial with only real zeros. **So part (ii) of Conjecture 1 is false.**
 
 Scope: part (i) holds for this pair (all `a_k` are nonnegative integers), and the companion Conjecture 2
-("rook" version) holds for it. Those statements remain open. An exhaustive exact search finds no other
+("rook" version) holds for it. Part (i) remains open. Conjecture 2(ii) fails at n = 28; see
+[`../jack-rook-polynomial-counterexample`](../jack-rook-polynomial-counterexample). An exhaustive exact search finds no other
 failure of either conjecture for `n ≤ 17`, so n = 16 is the smallest counterexample.
 
 ## Verification
