@@ -37,9 +37,6 @@ Consequences of these results beyond the conjectures themselves. Like the result
 - **A screening operator on the `c = 1` Fock space.** The proof of cyclicity, carried out in the cohomology of the
   Grassmannian `Gr(d, 2d)`, builds a screening operator `J` with the commutation identity `J J^∨ − A^∨ A = 2`. Its kernel
   in degree `m` has dimension `p(m) − p(m−1)` (§7).
-- **Papers that depend on this conjecture.** None found. The conjecture was posed only on the symmetric functions catalog
-  (Alexandersson, 2019). The only citing paper found for Clifford–Stanley's *Bottom Schur functions* (*The srank conjecture
-  on Schur's Q-functions*, arXiv:0805.2782) studies a different rank question and does not use it.
 
 ### Off the Real Line (Jack hit polynomials, AHW Conjecture 1)
 - **Conjecture 1(ii) is false; 1(i) is open.** The hit polynomial of `μ = (8,8)`, `λ = (2⁸)` has two non-real
@@ -58,12 +55,6 @@ Consequences of these results beyond the conjectures themselves. Like the result
   - So the weaker statement "Jack hit coefficients are (ultra-)log-concave" remains open.
 - **Smallest counterexample.** An exhaustive search over all pairs with `n ≤ 17` finds no other failure, so `n = 16` is the
   smallest.
-- **Papers that depend on this conjecture.** None found. No paper citing AHW (arXiv:1805.00511, 1810.12763) assumes
-  real-rootedness. The related work concerns the positivity parts, which this result leaves open:
-  - Haglund's Macdonald positivity conjecture, AHW Eq. (1), discussed in arXiv:2610.34772;
-  - the falling-factorial Schur positivity conjecture for α-chromatic symmetric functions (arXiv:2407.06965), modeled
-    on AHW;
-  - the quasi-Yamanouchi interpretation of the one-row case (arXiv:1807.10821).
 
 ### Rook to the Complex Plane (Jack rook polynomials, AHW Conjecture 2)
 - **Conjecture 2(ii) is false; 2(i) is open.** The rook polynomial of `μ = (14,14)`, `λ = (2¹⁴)` has two non-real
@@ -84,6 +75,3 @@ Consequences of these results beyond the conjectures themselves. Like the result
   `(k,k), (2^k)` with `k = 14, 16, 18`.
 - **A closed formula for two-column Jack polynomials.** For `μ = (2^a 1^b)` the paper proves an explicit product
   formula for `⟨J̃_μ, s_λ⟩` (Lemma 3). The coefficient is nonzero only for two-column `λ`.
-- **Papers that depend on this conjecture.** None found. As for Conjecture 1, no citing paper assumes the rook
-  real-rootedness. The α-chromatic paper (arXiv:2407.06965) poses a falling-factorial Schur positivity conjecture
-  modeled on 2(i), not on 2(ii), so it is unaffected.
