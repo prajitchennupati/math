@@ -37,26 +37,53 @@ Consequences of these results beyond the conjectures themselves. Like the result
 - **A screening operator on the `c = 1` Fock space.** The proof of cyclicity, carried out in the cohomology of the
   Grassmannian `Gr(d, 2d)`, builds a screening operator `J` with the commutation identity `J J^∨ − A^∨ A = 2`. Its kernel
   in degree `m` has dimension `p(m) − p(m−1)` (§7).
+- **Papers that depend on this conjecture.** None found. The conjecture was posed only on the symmetric functions catalog
+  (Alexandersson, 2019). The only citing paper found for Clifford–Stanley's *Bottom Schur functions* (*The srank conjecture
+  on Schur's Q-functions*, arXiv:0805.2782) studies a different rank question and does not use it.
 
-### Off the Real Line and Rook to the Complex Plane (Jack polynomials)
-- **Both real-rootedness assertions of Alexandersson–Haglund–Wang are false.** Hit polynomials (Conjecture 1(ii))
-  fail at `n = 16`; rook polynomials (Conjecture 2(ii)) fail at `n = 28`. The second is not a consequence of the first,
-  since AHW note that 1(ii) implies 2(ii), not the reverse. Both positivity assertions, 1(i) and 2(i), remain open.
-- **No rook-board model for Jack rook numbers.** By Nijenhuis (1976), the rook polynomial of every board has only real
-  zeros. More generally, so does the weighted rook polynomial of every nonnegative matrix. Hence no positive multiple of
-  the numbers `b_k((14,14),(2¹⁴))` is the sequence of rook numbers of a board, of weighted rook numbers of a nonnegative
-  matrix, or (by Heilmann–Lieb) of matching numbers of a graph. In the case `μ = λ = (n)` they are Lah numbers. This
-  rules out extending that kind of combinatorial interpretation to all pairs.
-- **No Ferrers-board model for Jack hit numbers.** By Haglund–Ono–Wagner (1999), the hit polynomial of every Ferrers
-  board has only real zeros. Hence no positive multiple of the numbers `a_k((8,8),(2⁸))` is the hit-number sequence of
-  a Ferrers board.
-- **The coefficients are not Pólya frequency sequences, but they are still log-concave.**
+### Off the Real Line (Jack hit polynomials, AHW Conjecture 1)
+- **Conjecture 1(ii) is false; 1(i) is open.** The hit polynomial of `μ = (8,8)`, `λ = (2⁸)` has two non-real
+  zeros, while all its coefficients `a_k` are nonnegative integers. So the positivity part 1(i) is untouched.
+- **Conjecture 2(ii) does not follow.** Alexandersson, Haglund and Wang note that 1(ii) implies 2(ii). A counterexample
+  to 1(ii) therefore says nothing about 2(ii), and indeed 2(ii) holds for this pair. It fails only later, at `n = 28`
+  (see below).
+- **No Ferrers-board model.** By Haglund–Ono–Wagner (1999), the hit polynomial of every Ferrers board has only real
+  zeros. Hence no positive multiple of the numbers `a_k((8,8),(2⁸))` is the hit-number sequence of a Ferrers board,
+  and no such interpretation can cover all Jack hit numbers.
+- **Not a Pólya frequency sequence, but log-concave.**
   - By Aissen–Schoenberg–Whitney–Edrei, a finite nonnegative sequence is a Pólya frequency sequence exactly when its
-    generating polynomial has only real zeros. So neither coefficient sequence is a Pólya frequency sequence.
-  - Both sequences are nevertheless log-concave and ultra-log-concave (they satisfy Newton's inequalities), and all
-    their 3×3 Toeplitz minors are nonnegative (checked exactly).
-  - So the weaker conjecture "Jack hit and rook coefficients are (ultra-)log-concave" is still open.
-- **Smallest counterexamples.** For hit polynomials the smallest counterexample has `n = 16` (exhaustive search over all
-  pairs with `n ≤ 17`). For rook polynomials it has `22 ≤ n ≤ 28` (exhaustive search over all pairs with `n ≤ 21`).
-- **A closed formula for two-column Jack polynomials.** For `μ = (2^a 1^b)`, the paper *Rook to the Complex Plane*
-  proves an explicit product formula for `⟨J̃_μ, s_λ⟩` (Lemma 3). The coefficient is nonzero only for two-column `λ`.
+    generating polynomial has only real zeros. So `a_k((8,8),(2⁸))` is not one.
+  - It is still log-concave and ultra-log-concave (Newton's inequalities), and all its 3×3 Toeplitz minors are
+    nonnegative (checked exactly).
+  - So the weaker statement "Jack hit coefficients are (ultra-)log-concave" remains open.
+- **Smallest counterexample.** An exhaustive search over all pairs with `n ≤ 17` finds no other failure, so `n = 16` is the
+  smallest.
+- **Papers that depend on this conjecture.** None found. No paper citing AHW (arXiv:1805.00511, 1810.12763) assumes
+  real-rootedness. The related work concerns the positivity parts, which this result leaves open:
+  - Haglund's Macdonald positivity conjecture, AHW Eq. (1), discussed in arXiv:2610.34772;
+  - the falling-factorial Schur positivity conjecture for α-chromatic symmetric functions (arXiv:2407.06965), modeled
+    on AHW;
+  - the quasi-Yamanouchi interpretation of the one-row case (arXiv:1807.10821).
+
+### Rook to the Complex Plane (Jack rook polynomials, AHW Conjecture 2)
+- **Conjecture 2(ii) is false; 2(i) is open.** The rook polynomial of `μ = (14,14)`, `λ = (2¹⁴)` has two non-real
+  zeros, while all its coefficients `b_k` are nonnegative integers. Together with the hit result, both real-rootedness
+  assertions of Alexandersson–Haglund–Wang are now false, and both positivity assertions are open.
+- **No rook-board or matching model.**
+  - By Nijenhuis (1976), the rook polynomial of every board has only real zeros. More generally, so does the weighted
+    rook polynomial of every nonnegative matrix, and by Heilmann–Lieb so does the matching polynomial of every graph.
+  - Hence no positive multiple of `b_k((14,14),(2¹⁴))` is the rook-number sequence of a board, the weighted rook-number
+    sequence of a nonnegative matrix, or the matching-number sequence of a graph.
+  - For `μ = λ = (n)` the numbers `b_k` are the Lah numbers. This rules out extending that kind of interpretation to
+    all pairs.
+- **Not a Pólya frequency sequence, but log-concave.** As above, `b_k((14,14),(2¹⁴))` is not a Pólya frequency sequence.
+  It is still log-concave and ultra-log-concave, and all its 3×3 Toeplitz minors are nonnegative (checked exactly). So
+  "Jack rook coefficients are (ultra-)log-concave" remains open.
+- **Smallest counterexample.** An exhaustive search over all pairs with `n ≤ 21` finds no failure, so the smallest
+  counterexample has `22 ≤ n ≤ 28`. Within two-row `μ` and two-column `λ` up to `n = 38`, it fails only for
+  `(k,k), (2^k)` with `k = 14, 16, 18`.
+- **A closed formula for two-column Jack polynomials.** For `μ = (2^a 1^b)` the paper proves an explicit product
+  formula for `⟨J̃_μ, s_λ⟩` (Lemma 3). The coefficient is nonzero only for two-column `λ`.
+- **Papers that depend on this conjecture.** None found. As for Conjecture 1, no citing paper assumes the rook
+  real-rootedness. The α-chromatic paper (arXiv:2407.06965) poses a falling-factorial Schur positivity conjecture
+  modeled on 2(i), not on 2(ii), so it is unaffected.
